@@ -11,6 +11,23 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#E6EDF5;font-variant-
 a{color:#4FAEE3}a:hover{color:#E6EDF5}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@keyframes fxrise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fxgrow{from{transform:scaleX(0)}}
+@keyframes fxping{0%{box-shadow:0 0 0 0 rgba(60,198,164,.55)}100%{box-shadow:0 0 0 8px rgba(60,198,164,0)}}
+main>*{animation:fxrise .5s cubic-bezier(.2,.7,.2,1) both}
+main>*:nth-child(2){animation-delay:.06s}main>*:nth-child(3){animation-delay:.12s}main>*:nth-child(4){animation-delay:.18s}main>*:nth-child(5){animation-delay:.24s}
+section[aria-label="Key indicators"]>div,main section:not([aria-label]){transition:transform .2s,box-shadow .2s,border-color .2s}
+section[aria-label="Key indicators"]>div:hover,main section:not([aria-label]):hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,24,44,.14);border-color:#9DB8D4}
+button{cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(8,24,44,.18);filter:brightness(1.06)}
+button:active{transform:translateY(0) scale(.97);box-shadow:none}
+nav a{transition:background .15s,color .15s,transform .15s}
+nav a:hover{background:rgba(255,255,255,.09);color:#FFFFFF}
+.t tbody tr:hover th,.t tbody tr:hover td{background:rgba(38,150,212,.07)}
+.t th,.t td{transition:background .15s}
+.fxbar{transform-origin:left;animation:fxgrow .9s cubic-bezier(.2,.7,.2,1) .3s both}
+.fxdot{animation:fxping 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body style="background: #0A121C">
@@ -58,7 +75,7 @@ a{color:#4FAEE3}a:hover{color:#E6EDF5}
 <input aria-label="Search" placeholder="Search WR, program, invoice" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px; color: #E6EDF5; background: transparent">
 <span style="font-size: 12px; color: #9FB0C3; border: 1px solid #22324A; border-radius: 6px; padding: 2px 6px">Ctrl K</span>
 </label>
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9FB0C3"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #3CC6A4"></span>Last sync 12:10 PM</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9FB0C3"><span class="fxdot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #3CC6A4"></span>Last sync 12:10 PM</div>
 <div aria-label="Signed in as project manager" role="img" style="width: 40px; height: 40px; border-radius: 50%; background: #101B2B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">PM</div>
 </header>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
@@ -99,11 +116,11 @@ a{color:#4FAEE3}a:hover{color:#E6EDF5}
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <section style="flex: 1 1 380px; min-width: 0; background: #121E2E; border: 1px solid #22324A; border-radius: 14px; padding: 20px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Billing status</h2><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Open AR</a></div>
-<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Ready for billing</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div style="width: 18%; height: 10px; background: #9DB8D4; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$6,650</div></div>
-<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Submitted</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div style="width: 100%; height: 10px; background: #447BAA; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$36,200</div></div>
-<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Invoiced</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div style="width: 87%; height: 10px; background: #4FAEE3; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$31,400</div></div>
-<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Client approved</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div style="width: 69%; height: 10px; background: #4FAEE3; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$24,900</div></div>
-<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Collected</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div style="width: 51%; height: 10px; background: #3CC6A4; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$18,300</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Ready for billing</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div class="fxbar" style="width: 18%; height: 10px; background: #9DB8D4; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$6,650</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Submitted</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div class="fxbar" style="width: 100%; height: 10px; background: #447BAA; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$36,200</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Invoiced</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div class="fxbar" style="width: 87%; height: 10px; background: #4FAEE3; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$31,400</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Client approved</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div class="fxbar" style="width: 69%; height: 10px; background: #4FAEE3; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$24,900</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0"><div style="flex: 0 0 124px; font-size: 13px; color: #9FB0C3">Collected</div><div style="flex: 1; min-width: 0; height: 10px; background: #1B2838; border-radius: 999px"><div class="fxbar" style="width: 51%; height: 10px; background: #3CC6A4; border-radius: 999px"></div></div><div style="flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600">$18,300</div></div>
 
 </section>
 <section style="flex: 1 1 380px; min-width: 0; background: #121E2E; border: 1px solid #22324A; border-radius: 14px; padding: 20px">
