@@ -11,16 +11,10 @@
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#FFFFFF}
 a{color:#5CC8F0}a:hover{color:#FFFFFF}
 @keyframes fxrise{from{opacity:0;transform:translateY(16px)}}
-@keyframes fxwave{50%{stroke-opacity:.35;transform:scale(1.035)}}
 @keyframes fxflow{to{stroke-dashoffset:-1700}}
-@keyframes fxtwinkle{50%{opacity:.12}}
 @keyframes fxglow{50%{box-shadow:0 0 0 6px rgba(38,150,212,.12),0 0 110px rgba(38,150,212,.55),0 30px 80px rgba(2,10,22,.55)}}
-.fxwaves circle{transform-box:fill-box;transform-origin:center;animation:fxwave 6s ease-in-out infinite}
-.fxwaves circle:nth-child(2){animation-delay:.5s}.fxwaves circle:nth-child(3){animation-delay:1s}.fxwaves circle:nth-child(4){animation-delay:1.5s}.fxwaves circle:nth-child(5){animation-delay:2s}.fxwaves circle:nth-child(6){animation-delay:2.5s}
 .fxpulse path{stroke-dasharray:160 1540;animation:fxflow 8s linear infinite}
 .fxpulse path:nth-child(2){animation-delay:2.6s}.fxpulse path:nth-child(3){animation-delay:5.2s}
-.fxdots circle{animation:fxtwinkle 3.6s ease-in-out infinite}
-.fxdots circle:nth-child(2){animation-delay:.7s}.fxdots circle:nth-child(3){animation-delay:1.4s}.fxdots circle:nth-child(4){animation-delay:2.1s}.fxdots circle:nth-child(5){animation-delay:2.8s}
 .fxin>*{animation:fxrise .7s cubic-bezier(.2,.7,.2,1) both}
 .fxin>*:nth-child(2){animation-delay:.14s}.fxin>*:nth-child(3){animation-delay:.28s}
 .fxcard{animation:fxrise .8s cubic-bezier(.2,.7,.2,1) .3s both,fxglow 5s ease-in-out 1.2s infinite}
@@ -47,22 +41,22 @@ a{color:#5CC8F0}a:hover{color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
-<body style="background: #050E1C">
-<div style="position: relative; overflow: hidden; display: flex; justify-content: center; min-height: 100vh; background: #050E1C">
+<body style="background: #0A1A2F">
+<div style="position: relative; overflow: hidden; display: flex; justify-content: center; min-height: 100vh; background: #0A1A2F">
 <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none">
-<defs><radialGradient id="glowA" cx="1060" cy="430" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2696D4" stop-opacity="0.42"/><stop offset="0.55" stop-color="#2696D4" stop-opacity="0.10"/><stop offset="1" stop-color="#2696D4" stop-opacity="0"/></radialGradient><radialGradient id="glowA2" cx="160" cy="860" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5CC8F0" stop-opacity="0.16"/><stop offset="1" stop-color="#5CC8F0" stop-opacity="0"/></radialGradient></defs>
-<rect width="1440" height="900" fill="url(#glowA)"/><rect width="1440" height="900" fill="url(#glowA2)"/>
-<g class="fxwaves" stroke="#5CC8F0" stroke-width="1.6">
-<circle cx="1060" cy="430" r="300" opacity="0.5"/>
-<circle cx="1060" cy="430" r="420" opacity="0.4"/>
-<circle cx="1060" cy="430" r="540" opacity="0.32"/>
-<circle cx="1060" cy="430" r="660" opacity="0.25"/>
-<circle cx="1060" cy="430" r="780" opacity="0.18"/>
-<circle cx="1060" cy="430" r="900" opacity="0.12"/>
-</g>
-<g class="fxdots" fill="#92D4F3"><circle cx="760" cy="430" r="5" opacity="0.8"/><circle cx="848" cy="133" r="4" opacity="0.7"/><circle cx="640" cy="430" r="4" opacity="0.6"/><circle cx="690" cy="760" r="4" opacity="0.6"/><circle cx="400" cy="430" r="3.500" opacity="0.5"/></g>
+<defs><linearGradient id="bgA" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#050C18"/><stop offset="1" stop-color="#0A1A2F"/></linearGradient>
+<radialGradient id="glowA" cx="1040" cy="440" r="640" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2696D4" stop-opacity="0.12"/><stop offset="1" stop-color="#2696D4" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowA2" cx="230" cy="300" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5CC8F0" stop-opacity="0.10"/><stop offset="1" stop-color="#5CC8F0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1440" height="900" fill="url(#bgA)"/><rect width="1440" height="900" fill="url(#glowA)"/><rect width="1440" height="900" fill="url(#glowA2)"/>
 </svg>
-<svg class="fxmark" aria-hidden="true" viewBox="200 20 690 1040" preserveAspectRatio="xMinYMax meet" style="position: absolute; left: -7%; bottom: -16%; height: 100%; width: auto; opacity: 0.04; pointer-events: none">
+<svg class="fxsignal" aria-hidden="true" viewBox="200 20 690 1040" preserveAspectRatio="xMinYMax meet" style="position: absolute; left: -7%; bottom: -16%; height: 100%; width: auto; overflow: visible; pointer-events: none">
+<defs><filter id="sigBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<g transform="translate(539 246)">
+<g filter="url(#sigBlur)" stroke="#2EA8E8" stroke-width="22" stroke-linecap="round" fill="none"><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.1;0.060;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="0.0s" repeatCount="indefinite"/></path><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.1;0.060;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="3.5s" repeatCount="indefinite"/></path><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.1;0.060;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="7s" repeatCount="indefinite"/></path><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="10.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.1;0.060;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="10.5s" repeatCount="indefinite"/></path></g>
+<g stroke="#9BDDF7" stroke-width="7" stroke-linecap="round" fill="none"><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.11;0.066;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="0.0s" repeatCount="indefinite"/></path><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.11;0.066;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="3.5s" repeatCount="indefinite"/></path><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.11;0.066;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="7s" repeatCount="indefinite"/></path><path d="M-267.0 -194.0A330 330 0 0 0 -267.0 194.0M267.0 -194.0A330 330 0 0 1 267.0 194.0" opacity="0" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="1;2.7" keyTimes="0;1" keySplines="0.25 0.1 0.35 1" calcMode="spline" dur="14s" begin="10.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.11;0.066;0" keyTimes="0;0.18;0.6;1" dur="14s" begin="10.5s" repeatCount="indefinite"/></path></g>
+</g>
+</svg>
+<svg class="fxmark" aria-hidden="true" viewBox="200 20 690 1040" preserveAspectRatio="xMinYMax meet" style="position: absolute; left: -7%; bottom: -16%; height: 100%; width: auto; opacity: 0.08; pointer-events: none">
   <g id="ondas" fill="#FFFFFF">
     <path d="M325 41 C339 27 361 26 375 40 C391 55 391 76 374 95 C333 141 311.5 193 311.5 245 C311.5 298 334 349 374 394 C391 413 390 435 376 449 C362 463 340 460 324 446 C270 395 239 320 239 245 C239 168 271 92 325 41Z"/>
     <path d="M403 113 C416 100 431 99 446 105 C468 115 474 142 458 161 C432 191 419 216 419 245 C419 274 432 300 458 328 C472 345 470 365 456 379 C441 391 419 388 403 375 C366 343 347 296 347 245 C347 193 366 147 403 113Z"/>
