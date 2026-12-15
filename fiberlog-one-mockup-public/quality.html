@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>FIBERLOG ONE · Quality Intelligence</title>
+<meta name="claude:search" content="Interactive prototype of FIBERLOG ONE, an internal operations and finance management platform. You sign in, then move between role workspaces for production, billing, finance, quality and permitting with sample data. Navy and blue dashboard design with light and dark themes.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#142C49;font-variant-numeric:tabular-nums}
@@ -14,7 +15,7 @@ a{color:#245986}a:hover{color:#142C49}
 @keyframes fxrise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fxgrow{from{transform:scaleX(0)}}
 @keyframes fxping{0%{box-shadow:0 0 0 0 rgba(60,198,164,.55)}100%{box-shadow:0 0 0 8px rgba(60,198,164,0)}}
-main>*{animation:fxrise .5s cubic-bezier(.2,.7,.2,1) both}
+main>*{animation:fxrise .5s cubic-bezier(.2,.7,.2,1) backwards}
 main>*:nth-child(2){animation-delay:.06s}main>*:nth-child(3){animation-delay:.12s}main>*:nth-child(4){animation-delay:.18s}main>*:nth-child(5){animation-delay:.24s}
 section[aria-label="Key indicators"]>div,main section:not([aria-label]){transition:transform .2s,box-shadow .2s,border-color .2s}
 section[aria-label="Key indicators"]>div:hover,main section:not([aria-label]):hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,24,44,.14);border-color:#9DB8D4}
@@ -22,49 +23,99 @@ button{cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s}
 button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(8,24,44,.18);filter:brightness(1.06)}
 button:active{transform:translateY(0) scale(.97);box-shadow:none}
 nav a{transition:background .15s,color .15s,transform .15s}
-nav a:hover{background:rgba(255,255,255,.09);color:#FFFFFF}
+nav a:not(.sblogo):hover,.sbtog:hover{background:rgba(255,255,255,.09);color:#FFFFFF}
 .t tbody tr:hover th,.t tbody tr:hover td{background:rgba(38,150,212,.07)}
 .t th,.t td{transition:background .15s}
 .fxbar{transform-origin:left;animation:fxgrow .9s cubic-bezier(.2,.7,.2,1) .3s both}
 .fxdot{animation:fxping 2s ease-out infinite}
+.sbpin{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sbslot{flex:none;width:288px;transition:width .2s ease-in-out}
+.sb{position:fixed;top:0;bottom:0;left:0;z-index:50;width:288px;transition:width .2s ease-in-out,box-shadow .2s ease-in-out}
+.sbl,.sblogo .full,.sblogo .mark{white-space:nowrap;transition:opacity .15s ease-in-out}
+.sblogo .mark{opacity:0}
+.sb>*{flex-shrink:0}
+nav a,.sbtog{min-width:0}
+nav a .sbl,.sbtog .sbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbtog{cursor:pointer}.sbtog svg{transition:transform .2s ease-in-out}.sbtog .le{display:none}
+.sbpin:checked~.sbslot{width:72px}
+.sbpin:checked~.sb .sbtog svg{transform:rotate(180deg)}
+.sbpin:checked~.sb .sbtog .lc{display:none}.sbpin:checked~.sb .sbtog .le{display:inline}
+.sbpin:checked~.sb:hover,.sbpin:checked~.sb:focus-within{box-shadow:14px 0 40px rgba(4,14,28,.35)}
+.sbpin:checked~.sb:not(:hover):not(:focus-within){width:72px}
+.sbpin:checked~.sb:not(:hover):not(:focus-within) .sbl,.sbpin:checked~.sb:not(:hover):not(:focus-within) .sblogo .full{opacity:0}
+.sbpin:checked~.sb:not(:hover):not(:focus-within) .sblogo .mark{opacity:1}
+.sbpin:focus-visible~.sb .sbtog{outline:2px solid #92D4F3;outline-offset:2px}
+@media (max-width:760px){.sbslot{width:72px}.sb:not(:hover):not(:focus-within){width:72px}.sb:not(:hover):not(:focus-within) .sbl,.sb:not(:hover):not(:focus-within) .sblogo .full{opacity:0}.sb:not(:hover):not(:focus-within) .sblogo .mark{opacity:1}.sb:hover{box-shadow:14px 0 40px rgba(4,14,28,.35)}}
+.acctin,.acctxin{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.acctav,.acctx,.acctchev{cursor:pointer;transition:box-shadow .15s,background .15s,transform .2s}
+.acctav:hover{box-shadow:0 0 0 4px rgba(38,150,212,.22)}
+.acctin:focus-visible~.acctav,.acctxin:focus-visible~div .acctchev{outline:2px solid #2696D4;outline-offset:2px}
+.acctin:checked~.acctav{box-shadow:0 0 0 3px #2696D4}
+.acctveil{display:none;position:fixed;inset:0;z-index:150;cursor:default}
+.acctin:checked~.acctveil{display:block}
+.acctpop{visibility:hidden;opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+.acctin:checked~.acctpop{visibility:visible;opacity:1;transform:none;transition:opacity .16s ease,transform .16s ease,visibility 0s}
+.acctx:hover,.acctchev:hover{background:rgba(20,44,73,.08)}
+.acctxin:checked~div .acctchev svg{transform:rotate(180deg)}
+.acctchev svg{transition:transform .2s ease-in-out}
+.acctmore{display:grid;grid-template-rows:1fr;transition:grid-template-rows .2s ease-in-out}.acctxin:checked~.acctmore{grid-template-rows:0fr}
+.acctcta{transition:background .15s}.acctcta:hover{background:#EDF4FA}
+.accti{transition:background .15s}.accti:hover{background:#E6EEF7!important}
+.accted:hover{background:#EDF4FA!important}
+@media (max-width:480px){.acctpop{position:fixed!important;top:72px!important;right:12px!important;left:12px;width:auto!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body style="background: #F3F6FA">
-<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F3F6FA">
-<nav aria-label="Main" style="flex: 1 1 248px; max-width: 100%; box-sizing: border-box; background: #142C49; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 8px">
-<a href="index.html" title="Back to sign in" aria-label="Fiberlog ONE, back to sign in" style="display: inline-flex; flex-direction: column; max-width: 100%; text-decoration: none">
-<div style="display: flex; align-items: flex-end; gap: 8px">
-<svg role="img" aria-label="ONE" viewBox="820 39.6 372.2 130.7" width="57" height="20" fill="#2696D4" fill-rule="evenodd" style="flex: none"><path d="M883 39.6C924 39.6 946 65.6 946 105S924 170.3 883 170.3S820 144.4 820 105S842 39.6 883 39.6ZM883 65.4C862.7 65.4 853.5 81.1 853.5 105S862.7 144.5 883 144.5S912.5 128.9 912.5 105S903.3 65.4 883 65.4Z"/><path d="M962 170.3V39.6H993.5L1043 117V39.6H1073V170.3H1041.5L992 93V170.3Z"/><path transform="translate(757 0)" d="M340.8 39.6H435V65H375Q372.5 65 372.5 67.5V88.5Q372.5 91 375 91H421.5V116H375Q372.5 116 372.5 118.5V142Q372.5 144.5 375 144.5H435V170.3H340.8Z"/></svg>
-<span style="font-size: 27.5px; line-height: 20px; height: 20px; font-weight: 600; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap">Quality</span>
-</div>
-<div aria-hidden="true" style="margin-top: 9px; height: 4px; background: #92D4F3; border-bottom: 1px solid #2696D4"></a>
-</div>
-<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #92D4F3">BY FIBERLOG</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<div style="padding: 0 12px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #9DB8D4">WORKSPACE</div>
-<a href="action.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Coordinator</a><a href="program.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Project Manager</a><a href="executive.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Executive</a><a href="billing.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Billing &amp; AR</a><a href="finance.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Finance &amp; AP</a><a href="quality.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; background: #245986; color: #FFFFFF; font-weight: 600">QA/QC</a><a href="permits.html" style="display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Permitting</a>
+<div style="display: flex; min-height: 100vh; background: #F3F6FA">
+<input type="checkbox" id="sbpin" class="sbpin" aria-label="Collapse sidebar"><script>try{if(localStorage.getItem("fone-sb")==="1")document.getElementById("sbpin").checked=true}catch(e){}</script>
+<div class="sbslot" aria-hidden="true"></div>
+<nav class="sb" aria-label="Main" style="box-sizing: border-box; overflow-x: hidden; overflow-y: auto; background: #142C49; padding: 20px 16px 12px; display: flex; flex-direction: column; gap: 14px">
+<a class="sblogo" href="index.html" title="Back to sign in" aria-label="Fiberlog ONE, back to sign in" style="position: relative; display: block; height: 46px; padding: 0 8px; text-decoration: none">
+<span class="full" style="position: absolute; left: 8px; top: 0; display: inline-flex; flex-direction: column; gap: 7px">
+<span style="display: flex; align-items: flex-end; gap: 8px">
+<svg aria-hidden="true" viewBox="820 39.6 372.2 130.7" width="57" height="20" fill="#2696D4" fill-rule="evenodd" style="flex: none"><path d="M883 39.6C924 39.6 946 65.6 946 105S924 170.3 883 170.3S820 144.4 820 105S842 39.6 883 39.6ZM883 65.4C862.7 65.4 853.5 81.1 853.5 105S862.7 144.5 883 144.5S912.5 128.9 912.5 105S903.3 65.4 883 65.4Z"/><path d="M962 170.3V39.6H993.5L1043 117V39.6H1073V170.3H1041.5L992 93V170.3Z"/><path transform="translate(757 0)" d="M340.8 39.6H435V65H375Q372.5 65 372.5 67.5V88.5Q372.5 91 375 91H421.5V116H375Q372.5 116 372.5 118.5V142Q372.5 144.5 375 144.5H435V170.3H340.8Z"/></svg>
+<span style="font-size: 27.5px; line-height: 20px; height: 20px; font-weight: 600; letter-spacing: -0.01em; color: #FFFFFF">Quality</span>
+</span>
+<span style="display: block; height: 4px; background: #92D4F3; border-bottom: 1px solid #2696D4"></span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #92D4F3">BY FIBERLOG</span>
+</span>
+<svg class="mark" aria-hidden="true" viewBox="200 20 690 1040" width="26" height="40" style="position: absolute; left: 7px; top: 6px">  <g id="ondas" fill="#FFFFFF"><path d="M325 41 C339 27 361 26 375 40 C391 55 391 76 374 95 C333 141 311.5 193 311.5 245 C311.5 298 334 349 374 394 C391 413 390 435 376 449 C362 463 340 460 324 446 C270 395 239 320 239 245 C239 168 271 92 325 41Z"/><path d="M403 113 C416 100 431 99 446 105 C468 115 474 142 458 161 C432 191 419 216 419 245 C419 274 432 300 458 328 C472 345 470 365 456 379 C441 391 419 388 403 375 C366 343 347 296 347 245 C347 193 366 147 403 113Z"/><path d="M675 113 C662 100 646 98 631 105 C611 116 605 141 620 160 C645 191 660 218 660 245 C660 272 645 299 620 330 C607 347 610 367 625 380 C639 392 660 391 676 375 C713 341 731.5 295 731.5 245 C731.5 193 712 146 675 113Z"/><path d="M754 41 C739 27 717 26 703 40 C689 54 688 77 705 95 C746 141 767 193 767 245 C767 299 745 348 705 394 C688 413 688 435 703 449 C718 464 739 460 755 446 C809 394 840 321 840 245 C840 168 808 92 754 41Z"/></g><path id="panel" fill="#6BD5F6" d="M497 520 L329 1056 H509 V520Z"/><g id="estructura" fill="#0097D8"><path d="M206.5 1056 L497 359 V491 L452.5 594.5 L500 612.5 V669.5 L435 642.5 L409 708 L500 743.5 V801.5 L388 756.5 L361.5 817 L500 864.5 V923 L342 869.5 L264 1056Z"/><path d="M581 341 L879 1056 H820.5 L742 869.5 L578 925 V867.5 L723 817 L696.5 756.5 L578 804 V744.5 L676.5 708 L650 642.5 L578 672 V615.5 L633 594.5 L581 475Z"/><path fill-rule="evenodd" d="M497 326 C468 306 452.5 279 452.5 246 C452.5 198.5 491.5 160 539 160 C586.5 160 625 198.5 625 246 C625 279 610 306 581 326Z M497 246 A42 42 0 1 0 581 246 A42 42 0 1 0 497 246Z"/></g><g id="mastil" fill="#FFFFFF"><path d="M497 325.5 H581 V1056 H497Z"/><circle cx="539" cy="246" r="29"/></g></svg>
+</a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="sbl" style="padding: 0 12px 6px; font-size: 12px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #9DB8D4">WORKSPACE</div>
+<a href="action.html" title="Coordinator" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2 8h3l2-5 2 10 2-5h3"/></svg><span class="sbl">Coordinator</span></a>
+<a href="program.html" title="Project Manager" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 3h10v10H3zM3 7h10M7 7v6"/></svg><span class="sbl">Project Manager</span></a>
+<a href="executive.html" title="Executive" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2 13V9M6 13V5M10 13V7M14 13V3"/></svg><span class="sbl">Executive</span></a>
+<a href="billing.html" title="Billing &amp; AR" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 2h8v12l-2-1.5L8 14l-2-1.5L4 14zM6 6h4M6 9h4"/></svg><span class="sbl">Billing &amp; AR</span></a>
+<a href="finance.html" title="Finance &amp; AP" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2 5h12v8H2zM2 8h12M5 11h2"/></svg><span class="sbl">Finance &amp; AP</span></a>
+<a href="quality.html" title="QA/QC" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; background: #245986; color: #FFFFFF; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4zM6 8l1.5 1.5L10.5 6.5"/></svg><span class="sbl">QA/QC</span></a>
+<a href="permits.html" title="Permitting" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 2h6l3 3v9H4zM6 8h5M6 11h5"/></svg><span class="sbl">Permitting</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<div style="padding: 0 12px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #9DB8D4">MENU</div>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; background: rgba(255,255,255,0.10); color: #FFFFFF; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h5v5H2zM9 3h5v3H9zM9 8h5v5H9zM2 10h5v3H2z"/></svg><span>Quality Intelligence</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v3M8 11v3M3 8h10"/></svg><span>Review Queue</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span>Reviewer Performance</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3h10v10H3zM3 6h10M6 3v10"/></svg><span>Designer Profiles</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3v5l3 2M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"/></svg><span>Critical Errors</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 13V9M6 13V5M10 13V7M14 13V3"/></svg><span>Technical Questions</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8l3 3 7-7"/></svg><span>FTA Training Needs</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 13h10M4 13V6l4-3 4 3v7"/></svg><span>Reports</span></a>
-<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 2h6l3 3v9H4zM6 8h5M6 11h5"/></svg><span>Connected Tracker</span></a>
+<div class="sbl" style="padding: 0 12px 6px; font-size: 12px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #9DB8D4">MENU</div>
+<a href="#" title="Quality Intelligence" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; background: rgba(255,255,255,0.10); color: #FFFFFF; font-weight: 600"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h5v5H2zM9 3h5v3H9zM9 8h5v5H9zM2 10h5v3H2z"/></svg><span class="sbl">Quality Intelligence</span></a>
+<a href="#" title="Review Queue" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v3M8 11v3M3 8h10"/></svg><span class="sbl">Review Queue</span></a>
+<a href="#" title="Reviewer Performance" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span class="sbl">Reviewer Performance</span></a>
+<a href="#" title="Designer Profiles" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3h10v10H3zM3 6h10M6 3v10"/></svg><span class="sbl">Designer Profiles</span></a>
+<a href="#" title="Critical Errors" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3v5l3 2M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"/></svg><span class="sbl">Critical Errors</span></a>
+<a href="#" title="Technical Questions" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 13V9M6 13V5M10 13V7M14 13V3"/></svg><span class="sbl">Technical Questions</span></a>
+<a href="#" title="FTA Training Needs" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8l3 3 7-7"/></svg><span class="sbl">FTA Training Needs</span></a>
+<a href="#" title="Reports" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 13h10M4 13V6l4-3 4 3v7"/></svg><span class="sbl">Reports</span></a>
+<a href="#" title="Connected Tracker" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; color: #C4D5E8"><svg aria-hidden="true" style="flex: none" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 2h6l3 3v9H4zM6 8h5M6 11h5"/></svg><span class="sbl">Connected Tracker</span></a>
 </div>
-<div style="margin-top: auto; display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255,255,255,0.06)">
+<div style="margin-top: auto; display: flex; align-items: center; gap: 8px">
+<label class="sbtog" for="sbpin" title="Collapse or keep open the sidebar" style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 44px; border-radius: 8px; color: #C4D5E8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2.5 2.5h11v11h-11zM6 2.5v11M11 6l-2 2 2 2"/></svg></label>
+<div class="sbl" style="flex: 1; min-width: 0; display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255,255,255,0.06)">
 <a href="quality.html" style="flex: 1; text-align: center; padding: 10px 0; border-radius: 8px; font-size: 13px; text-decoration: none; background: rgba(255,255,255,0.14); color: #FFFFFF; font-weight: 600">Light</a>
 <a href="quality-dark.html" style="flex: 1; text-align: center; padding: 10px 0; border-radius: 8px; font-size: 13px; text-decoration: none; color: #C4D5E8">Dark</a>
 </div>
+</div>
 </nav>
-<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px">
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
 <div style="flex: 1 1 280px; min-width: 0">
 <div style="font-size: 13px; color: #55657A">QA/QC Department · Corporate view</div>
@@ -76,7 +127,40 @@ nav a:hover{background:rgba(255,255,255,.09);color:#FFFFFF}
 <span style="font-size: 12px; color: #55657A; border: 1px solid #E1E7EF; border-radius: 6px; padding: 2px 6px">Ctrl K</span>
 </label>
 <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #55657A"><span class="fxdot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #087E65"></span>Last sync 12:10 PM</div>
-<div aria-label="Signed in as quality coordinator" role="img" style="width: 40px; height: 40px; border-radius: 50%; background: #142C49; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">QC</div>
+<div class="acct" style="position: relative; flex: none">
+<input type="checkbox" id="acct" class="acctin" aria-label="Account menu for Quality Coordinator" aria-haspopup="dialog">
+<label for="acct" class="acctav" title="Quality Coordinator&#10;qaqc@fiberlog.net" style="width: 40px; height: 40px; border-radius: 50%; background: #1E4E7A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">QC</label>
+<label for="acct" class="acctveil" aria-hidden="true"></label>
+<div class="acctpop" role="dialog" aria-label="Account" style="position: absolute; top: 52px; right: 0; z-index: 200; width: 352px; box-sizing: border-box; padding: 14px 12px 12px; border-radius: 24px; background: #F0F4F9; box-shadow: 0 4px 8px rgba(8,24,44,.10), 0 18px 48px rgba(8,24,44,.22)">
+<label for="acct" class="acctx" title="Close" aria-label="Close account menu" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #55657A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 4l8 8M12 4l-8 8"/></svg></label>
+<div style="text-align: center; padding: 6px 44px 12px; line-height: 1.4">
+<div style="font-size: 12px; color: #55657A">Managed by fiberlog.net</div>
+<a href="#" style="font-size: 12px; font-weight: 600; text-decoration: none; color: #245986">Admin console</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px">
+<input type="checkbox" id="acctx" class="acctxin" aria-label="Show or hide account details">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="position: relative; flex: none; width: 64px; height: 64px">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #1E4E7A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600">QC</div>
+<a href="#" class="accted" title="Change profile picture" aria-label="Change profile picture" style="position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 1px solid #E1E7EF; color: #142C49; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(8,24,44,.18)"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></a>
+</div>
+<div style="flex: 1; min-width: 0; line-height: 1.35">
+<div style="font-size: 18px; font-weight: 700; color: #142C49; overflow-wrap: anywhere">Quality Coordinator</div>
+<div style="font-size: 13px; color: #55657A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">qaqc@fiberlog.net</div>
+</div>
+<label for="acctx" class="acctchev" title="Show or hide details" style="flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #E1E7EF; display: flex; align-items: center; justify-content: center; color: #142C49"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 10l4-4 4 4"/></svg></label>
+</div>
+<div class="acctmore"><div style="min-height: 0; overflow: hidden">
+<a href="#" class="acctcta" style="margin: 16px 0 0; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; padding: 10px 16px; border-radius: 9999px; border: 1px solid #C4CFDC; font-size: 14px; font-weight: 600; text-decoration: none; color: #245986"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 14c.6-2.6 2.8-4 5.5-4M12.5 10v4M10.5 12h4"/></svg>Manage your Account</a>
+</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px">
+<a href="index.html" class="accti" style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none; color: #142C49"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EDF4FA; color: #245986; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 3v10M3 8h10"/></svg></span>Add another account</a>
+<a href="index.html" class="accti" style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none; color: #142C49"><span style="flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #55657A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 2.5H3.5v11H6M10 5l3 3-3 3M13 8H6"/></svg></span>Sign out</a>
+</div>
+<div style="text-align: center; padding: 12px 0 2px; font-size: 12px; color: #55657A"><a href="#" style="color: #55657A; text-decoration: none">Privacy Policy</a> · <a href="#" style="color: #55657A; text-decoration: none">Terms of Service</a></div>
+</div>
+</div>
 </header>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <button style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #E1E7EF; background: #FFFFFF; font: inherit; font-size: 14px; color: #142C49">All programs</button>
@@ -140,5 +224,7 @@ nav a:hover{background:rgba(255,255,255,.09);color:#FFFFFF}
 </div>
 </main>
 </div>
+<script>(function(){var s=document.getElementById("sbpin");if(s)s.addEventListener("change",function(){try{localStorage.setItem("fone-sb",s.checked?"1":"0")}catch(e){}})})()</script>
+<script>document.addEventListener("keydown",function(e){var a=document.getElementById("acct");if(e.key==="Escape"&&a&&a.checked){a.checked=false;a.focus()}})</script>
 </body>
 </html>
