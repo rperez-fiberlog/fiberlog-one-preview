@@ -19,6 +19,9 @@ a{color:#5CC8F0}a:hover{color:#FFFFFF}
 .fxin>*:nth-child(2){animation-delay:.14s}.fxin>*:nth-child(3){animation-delay:.28s}
 .fxcard{animation:fxrise .8s cubic-bezier(.2,.7,.2,1) .3s both,fxglow 5s ease-in-out 1.2s infinite}
 @keyframes fxspin{to{transform:rotate(360deg)}}
+.fxreveal{position:fixed;inset:0;z-index:999;pointer-events:none;background:#F3F6FA;clip-path:circle(0px at var(--rx,50%) var(--ry,50%));transition:clip-path .7s cubic-bezier(.4,0,.2,1)}
+.fxreveal.on{clip-path:circle(var(--rr,150vmax) at var(--rx,50%) var(--ry,50%))}
+@media (prefers-reduced-motion:reduce){.fxreveal{transition:none}}
 .fxbtn{position:relative;width:100%;box-sizing:border-box;margin:0 auto;overflow:hidden;transition:transform .18s,box-shadow .18s,width .45s cubic-bezier(.6,0,.2,1),border-radius .45s cubic-bezier(.6,0,.2,1)}
 .fxbtn>*{transition:opacity .18s}
 .fxbtn::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(24,120,184,.22);border-top-color:#1878B8;opacity:0;transition:opacity .2s .3s}
@@ -142,6 +145,6 @@ a{color:#5CC8F0}a:hover{color:#FFFFFF}
 </main>
 </div>
 </div>
-<script>document.querySelectorAll(".fxbtn").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();b.classList.add("loading");setTimeout(function(){b.classList.add("done")},1200);setTimeout(function(){location.href=b.getAttribute("href")},1950)})})</script>
+<script>document.querySelectorAll(".fxbtn").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var go=function(){location.href=b.getAttribute("href")};b.classList.add("loading");setTimeout(function(){b.classList.add("done")},1000);setTimeout(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches){go();return}var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,w=innerWidth,h=innerHeight,rr=Math.ceil(Math.hypot(Math.max(x,w-x),Math.max(y,h-y)))+8,o=document.createElement("div");o.className="fxreveal";o.style.setProperty("--rx",x+"px");o.style.setProperty("--ry",y+"px");o.style.setProperty("--rr",rr+"px");document.body.appendChild(o);o.getBoundingClientRect();o.classList.add("on");setTimeout(go,720)},1650)})})</script>
 </body>
 </html>
